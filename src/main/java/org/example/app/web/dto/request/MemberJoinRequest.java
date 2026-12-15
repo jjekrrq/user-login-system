@@ -1,4 +1,4 @@
-package org.example.app.web.dto;
+package org.example.app.web.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
