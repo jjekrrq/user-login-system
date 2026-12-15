@@ -18,9 +18,9 @@ import org.example.app.web.dto.command.UserCreateCommand;
 @Entity
 @Table(name = "member")
 @Getter
-@Builder
+@Builder(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class User {
 
     @Id
