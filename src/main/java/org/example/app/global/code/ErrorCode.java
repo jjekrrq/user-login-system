@@ -19,6 +19,7 @@ public enum ErrorCode {
 
     // 403 Forbidden
     USER_ACCESS_FORBIDDEN(HttpStatus.FORBIDDEN, "USER는 접근할 수 없습니다"),
+    DISABLED_ADMIN(HttpStatus.FORBIDDEN, "사용 중지된 관리자 계정입니다."),
 
     // 404 Not Found
     NOT_FOUND_USER(HttpStatus.NOT_FOUND, "존재하지 않는 사용자입니다."),
@@ -26,6 +27,7 @@ public enum ErrorCode {
 
     // 409 Conflict
     ALREADY_EXIST_USER(HttpStatus.CONFLICT, "이미 존재하는 아이디입니다."),
+    ALREADY_EXIST_EMAIL(HttpStatus.CONFLICT, "이미 사용 중인 이메일입니다."),
     ALREADY_EXIST_ADMIN(HttpStatus.CONFLICT, "이미 존재하는 아이디입니다."),
 
     // 500 Server Error
