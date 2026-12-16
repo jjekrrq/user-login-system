@@ -3,8 +3,10 @@ package org.example.app.global.exception.handler;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.example.app.global.code.ErrorCode;
+import org.example.app.global.exception.AuthException;
 import org.example.app.global.responseTemplate.ApiResponseTemplate;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,6 +17,15 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /**
+     * 인증/회원 관련 비즈니스 예외 (AuthException + ErrorCode)
+     */
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<ApiResponseTemplate<Object>> handleAuth(AuthException e) {
+        return ApiResponseTemplate.error(e.getErrorCode());
+    }
+
     /**
      * DTO Validation 실패 처리 (@RequestBody @Valid)
      */
@@ -39,7 +50,6 @@ public class GlobalExceptionHandler {
 
     /**
      * 요청 파라미터(@RequestParam/@PathVariable) Validation 실패 처리
-     * 예: page < 0, size > MAX
      */
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ApiResponseTemplate<Map<String, String>>> handleConstraintViolation(ConstraintViolationException e) {
@@ -47,7 +57,6 @@ public class GlobalExceptionHandler {
 
         for (ConstraintViolation<?> v : e.getConstraintViolations()) {
             String path = v.getPropertyPath() == null ? "param" : v.getPropertyPath().toString();
-            // "getAllProducts.page" 같은 형태면 마지막 토큰만 뽑아 "page"로 정리
             String key = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1) : path;
             errors.put(key, v.getMessage());
         }
@@ -66,7 +75,6 @@ public class GlobalExceptionHandler {
 
     /**
      * enum 파라미터 등 타입 변환 실패
-     * 예: sortKey=CREATED, direction=DOWN 같은 값
      */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponseTemplate<Map<String, String>>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
@@ -84,6 +92,14 @@ public class GlobalExceptionHandler {
                 .build();
 
         return ResponseEntity.status(ec.getHttpStatus()).body(body);
+    }
+
+    /**
+     * JSON 형식 오류, 본문 누락, enum 변환 실패 (예: useYn에 "Y"/"N" 외의 값)
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponseTemplate<Object>> handleNotReadable(HttpMessageNotReadableException e) {
+        return ApiResponseTemplate.error(ErrorCode.VALIDATION_EXCEPTION);
     }
 
     /**
