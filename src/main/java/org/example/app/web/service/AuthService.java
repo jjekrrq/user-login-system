@@ -56,7 +56,7 @@ public class AuthService {
         User user = userRepository.findByUserId(memberLoginRequest.getUserId())
                 .orElseThrow(() -> new AuthException(ErrorCode.INVALID_CREDENTIAL));
 
-        if(!passwordEncoder.matches(memberLoginRequest.getPassword(), user.getUserId())){
+        if(!passwordEncoder.matches(memberLoginRequest.getPassword(), user.getUserPw())){
             throw new AuthException(ErrorCode.INVALID_CREDENTIAL);
         }
 
