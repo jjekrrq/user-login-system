@@ -37,9 +37,9 @@ public class SecurityConfig {
     @Value("${app.cors-origins}")
     private List<String> corsOrigins;
 
-    /* =========================
+    /*
        CORS
-    ========================= */
+    */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
@@ -54,9 +54,9 @@ public class SecurityConfig {
         return source;
     }
 
-    /* =========================
+    /*
        401 / 403 JSON 응답
-    ========================= */
+     */
     @Bean
     public AuthenticationEntryPoint restAuthenticationEntryPoint() {
         return (request, response, ex) -> writeJson(response, 401, "인증이 필요합니다.");
@@ -75,9 +75,9 @@ public class SecurityConfig {
                 "{\"status\":" + status + ",\"success\":false,\"message\":\"" + message + "\",\"data\":null}");
     }
 
-    /* =========================
+    /*
        Security 체인 (JWT)
-    ========================= */
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
