@@ -1,0 +1,24 @@
+# 로컬 빌드 결과물 (컨테이너 안에서 새로 빌드)
+build/
+.gradle/
+
+# IDE 설정 (workspace.xml에 DB 비밀번호·JWT 키가 평문으로 있음)
+.idea/
+*.iml
+out/
+
+# git
+.git/
+.gitignore
+.gitattributes
+
+# 비밀 정보가 들어갈 수 있는 파일
+.env
+*.env
+
+# 이미지 빌드와 관계없는 것
+k8s/
+.github/
+HELP.md
+Dockerfile
+.dockerignore
