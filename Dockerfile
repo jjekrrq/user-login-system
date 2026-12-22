@@ -1,4 +1,4 @@
-# ============ 1단계: 빌드 ============
+#  1단계: 빌드
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /workspace
 
@@ -12,7 +12,7 @@ RUN chmod +x gradlew && ./gradlew dependencies --no-daemon > /dev/null
 COPY src src
 RUN ./gradlew bootJar --no-daemon -x test
 
-# ============ 2단계: 실행 ============
+#  2단계: 실행
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
