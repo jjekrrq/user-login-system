@@ -96,10 +96,22 @@ public class AuthService {
         if (savedToken == null) {
             throw new AuthException(ErrorCode.TOKEN_INVALID);
         }
+
         // DB 값과 다름 → 이미 교체된 토큰의 재사용(탈취 의심) → 강제 로그아웃
         if (!savedToken.equals(refreshToken)) {
             refreshTokenService.delete(loginId, role);
             throw new AuthException(ErrorCode.TOKEN_INVALID);
+        }
+
+        // 정지되었거나 삭제된 관리자는 재발급 불가
+        if (role == Role.ADMIN) {
+            boolean active = adminRepository.findByAdminId(loginId)
+                    .map(Admin::isActive)
+                    .orElse(false);
+            if (!active) {
+                refreshTokenService.delete(loginId, role);
+                throw new AuthException(ErrorCode.DISABLED_ADMIN);
+            }
         }
 
         String newAccessToken = tokenProvider.createAccessToken(loginId, role);
