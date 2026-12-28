@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  namespace: solo-play
+  annotations:
+    # cert-manager가 이 Ingress를 보고 인증서를 발급해 api-tls Secret에 저장
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - chang.alpakai.cloud
+      secretName: api-tls
+  rules:
+    - host: chang.alpakai.cloud
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: solo-play
+data:
+  CORS_ORIGINS: "http://localhost:5500"
+  DDL_AUTO: "update"
+  JWT_ACCESS_VALIDITY_MS: "3600000"
+  JWT_REFRESH_VALIDITY_MS: "1209600000"
