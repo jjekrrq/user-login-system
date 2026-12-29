@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-login
+  namespace: solo-play
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: solo-play-redirect-https@kubernetescrd,solo-play-login-ratelimit@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - chang-solo-play.duckdns.org
+      secretName: api-tls
+  rules:
+    - host: chang-solo-play.duckdns.org
+      http:
+        paths:
+          - path: /api/member/login
+            pathType: Exact
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
+          - path: /api/admin/login
+            pathType: Exact
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80
