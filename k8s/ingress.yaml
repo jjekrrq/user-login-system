@@ -10,10 +10,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - chang.alpakai.cloud
+        - chang-solo-play.duckdns.org
       secretName: api-tls
   rules:
-    - host: chang.alpakai.cloud
+    - host: chang-solo-play.duckdns.org
       http:
         paths:
           - path: /
