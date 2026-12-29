@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: <도커허브아이디>/user-login-api:<최초 이미지 태그>
+          image: jjekrrq/user-login-api:cbcb492dc4f96d02f4236d6221b07188dddb7446
           ports:
             - containerPort: 8080
           envFrom:
