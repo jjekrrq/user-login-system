@@ -6,6 +6,7 @@ metadata:
   annotations:
     # cert-manager가 이 Ingress를 보고 인증서를 발급해 api-tls Secret에 저장
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: solo-play-redirect-https@kubernetescrd
 spec:
   ingressClassName: traefik
   tls:
