@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: jjekrrq/user-login-api:cbcb492dc4f96d02f4236d6221b07188dddb7446
+          image: jjekrrq/user-login-api:7d4586a29a31bbfda43b805c5f05efac3e518887
           ports:
             - containerPort: 8080
           envFrom:
