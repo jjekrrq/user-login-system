@@ -24,7 +24,7 @@ spec:
             - configMapRef:
                 name: api-config
             - secretRef:
-                name: api-secret
+                name: api-secret # kubernetes에서 직접 secret을 해당 이름으로 생성
           env:
             # 컨테이너 메모리 제한에 맞춰 JVM 힙 크기 조절 (OOMKilled 방지)
             - name: JAVA_TOOL_OPTIONS

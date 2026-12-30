@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - "k8s/**"
+      - "argocd/**"
   pull_request:
     branches: [main]
 
